@@ -133,18 +133,7 @@ class ControllerGUI {
 Controllers := [0,0,0,0]
 ControllerGUIs := [0,0,0,0]
 
-XIGUI_Init() {
-    XInput_Init()
-    ; Auto-detect the controller number if called for:
-    Loop 4 { ; Query each controller number to find out which ones exist.
-        if XInput_GetState(A_Index-1) {
-            Controllers[A_Index] := XIController(A_Index-1)
-            ControllerGUIs[A_Index] := ControllerGUI(A_Index-1)
-        }
-    }
-
-    XIGUI.Show()
-}
+XIGUIActive := 1
 
 /** Call this per loop to update the GUIs */
 XIGUI_Update() {
@@ -166,4 +155,27 @@ XIGUI_Update() {
             ControllerGUIs[A_Index].Update(Controllers[A_Index])
         }
     }
+}
+
+XIGUI_Init() {
+    XInput_Init()
+    ; Auto-detect the controller number if called for:
+    Loop 4 { ; Query each controller number to find out which ones exist.
+        if XInput_GetState(A_Index-1) {
+            Controllers[A_Index] := XIController(A_Index-1)
+            ControllerGUIs[A_Index] := ControllerGUI(A_Index-1)
+        }
+    }
+
+    XIGUI.Show()
+
+    while XIGUIActive {
+        XIGUI_Update
+        Sleep 16
+    }
+}
+
+XIGUI_Stop() {
+    XIGUIActive := 0
+    XIGUI.Hide()
 }

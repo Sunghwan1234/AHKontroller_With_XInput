@@ -5,8 +5,3 @@ XIGUI_Init
 
 `::ExitApp
 Esc::ExitApp
-
-Loop
-    XIGUI_Update
-
-
