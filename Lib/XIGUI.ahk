@@ -134,7 +134,7 @@ Controllers := [0,0,0,0]
 ControllerGUIs := [0,0,0,0]
 
 XIGUI_Init() {
-    XInput_Init
+    XInput_Init()
     ; Auto-detect the controller number if called for:
     Loop 4 { ; Query each controller number to find out which ones exist.
         if XInput_GetState(A_Index-1) {

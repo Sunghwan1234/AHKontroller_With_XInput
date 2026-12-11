@@ -24,7 +24,7 @@ class XIController {
     GetButtons() {
         State := XInput_GetState(this.id)
         if !State ; If the controller is not connected, return an empty object
-            return -1
+            return 0
         return {
             State: State,
             LeftTrigger: State.bLeftTrigger,
@@ -57,8 +57,9 @@ class XIController {
     /*
      */
     Get() {
-
         b := this.GetButtons()
+        if !b
+            return 0
         return JoinObjects(b,{
             State: b.State,
 

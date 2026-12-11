@@ -8,6 +8,5 @@ Esc::ExitApp
 
 Loop
     XIGUI_Update
-    Sleep 16 ; ~60 FPS
 
 
