@@ -1,4 +1,4 @@
-/* XIGUI v1.2 by Sunghwan1234 */
+/* XIGUI v1.3 by Sunghwan1234 */
 #Requires AutoHotkey v2.0-beta.6
 #Include XIController.ahk ; Was built on XIC v1.0
 #SingleInstance

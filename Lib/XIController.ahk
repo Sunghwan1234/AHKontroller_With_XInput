@@ -1,4 +1,4 @@
-/* XIController v1.4 by Sunghwan1234 */
+/* XIController v1.5 by Sunghwan1234 */
 
 #Requires AutoHotkey v2.0
 #Include XInput.ahk
